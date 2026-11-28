@@ -42,7 +42,7 @@ export function LiveIndicator({
         <span className="absolute inset-0 rounded-full bg-mint-deep live-ping" />
         <span className="relative w-2 h-2 rounded-full bg-mint-deep" />
       </span>
-      <span>
+      <span suppressHydrationWarning>
         Live · {refreshing ? "Updating…" : `Updated ${lastUpdate.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" })}`}
       </span>
       {onRefresh && (

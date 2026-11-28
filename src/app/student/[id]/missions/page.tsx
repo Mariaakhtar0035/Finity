@@ -146,7 +146,7 @@ export default function ActivityPage() {
 
       {/* Money story and tips (moved here from Home) */}
       {student && (
-        <div className="grid lg:grid-cols-[1.4fr_1fr] gap-6 items-start">
+        <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-6 items-start">
           <Card className="p-6 md:p-8">
             <GrowthComparisonChart history={history} whatIfGrow={computeWhatIfGrow(history)} />
           </Card>
@@ -164,7 +164,7 @@ export default function ActivityPage() {
         </div>
       )}
 
-      <div className="grid lg:grid-cols-2 gap-6 items-start">
+      <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-2 gap-6 items-start">
         {/* Money activity */}
         <Card className="p-6 md:p-8">
           <SectionHeading title="Money activity" description="Every token you earned, spent, moved or grew." className="mb-2" />

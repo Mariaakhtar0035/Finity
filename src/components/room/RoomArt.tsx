@@ -770,31 +770,65 @@ const STYLE_LOOKS: Record<string, StyleLook> = {
 ------------------------------------------------------------------- */
 type Mood = "idle" | "wave" | "cheer";
 
-const FRINGE = "M28 50c-2-16 10-26 23-25 14 1 22 12 20 24-6-6-14-9-24-8-8 1-14 4-19 9Z";
-const CURLS = "M27 52c-5-6-3-14 3-17-1-7 6-12 12-9 3-6 13-6 16 0 6-3 13 2 12 9 6 3 8 11 3 17-5-8-13-12-23-12s-18 4-23 12Z";
-const OUTLINE = { stroke: INK, strokeWidth: 3, strokeLinejoin: "round" as const };
+/*
+ * Heads are drawn in the same style as Mrs. Pennyworth's portrait: sparkly
+ * oval eyes, brows, ears, a tiny nose, an open smile, softer outlines and
+ * hair with a strand line and a shine. They're drawn in her 120x120 portrait
+ * coordinates (face centred on 60,63) and scaled down to fit the body.
+ */
+const HEAD_FRAME = "translate(50 52) scale(0.92) translate(-60 -63)";
+const LINE = { stroke: INK, strokeWidth: 2.6, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
+const CURTAIN_BANGS =
+  "M35 64C33 42 45 31 60 31S87 41 85 60C80 50 72 45 64 45C62 45 60.5 46 60 48C59 45.5 56 45 52 46C44 48 38 54 35 64Z";
+const SHORT_CROP = "M35 62C33 40 45 33 60 33C75 33 87 40 85 62C82 54 78 49 72 47C66 50 56 50 48 47C42 49 37 55 35 62Z";
+const CURLS =
+  "M34 64c-6-4-5-12 1-15c-3-7 3-14 10-12c1-7 10-10 15-5c4-5 13-4 15 3c7-2 13 5 10 12c6 3 7 11 1 15c-3-7-9-12-16-13c-5 3-14 3-20 0c-7 1-13 6-16 15Z";
+
+/** A darker shade of a hair colour, for strand lines */
+function strand(hex: string) {
+  const n = parseInt(hex.slice(1), 16);
+  const mix = (v: number) => Math.round(v + (255 - v) * 0.28);
+  return `rgb(${mix((n >> 16) & 255)},${mix((n >> 8) & 255)},${mix(n & 255)})`;
+}
 
 /** Hair that sits behind the head */
 function HairBack({ look }: { look: AvatarLook }) {
   const c = look.hairColor;
   switch (look.hair) {
     case "bun":
-      return <circle cx="50" cy="25" r="9" fill={c} {...OUTLINE} />;
+      return (
+        <>
+          <circle cx="60" cy="29" r="10" fill={c} {...LINE} />
+          <path d="M55 24q5-3 10 0" fill="none" stroke={strand(c)} strokeWidth="1.8" />
+        </>
+      );
     case "long":
-      return <path d="M27 52C25 30 37 24 50 24C63 24 75 30 73 52L75 80C69 84 63 82 62 76L62 62H38L38 76C37 82 31 84 25 80Z" fill={c} {...OUTLINE} />;
+      return (
+        <>
+          <path d="M33 62C31 37 44 26 60 26S89 37 87 62L89 96C84 100 78 99 76 94L74 84H46L44 94C42 99 36 100 31 96Z" fill={c} {...LINE} />
+          <path d="M37 76c-1 7-2 13-3 18M83 76c1 7 2 13 3 18" fill="none" stroke={strand(c)} strokeWidth="1.8" />
+        </>
+      );
     case "ponytail":
-      return <path d="M68 38C82 34 90 48 86 62C84 70 78 74 73 70C78 62 77 50 70 44Z" fill={c} {...OUTLINE} />;
+      return (
+        <>
+          <path d="M80 44C93 39 100 55 95 72C92 81 86 85 81 81C86 72 86 60 79 52Z" fill={c} {...LINE} />
+          <path d="M88 56c2 6 2 12 0 17" fill="none" stroke={strand(c)} strokeWidth="1.8" />
+          <circle cx="81" cy="47" r="3.2" fill="#f2b0cf" {...LINE} strokeWidth={2} />
+        </>
+      );
     case "braids":
       return (
         <>
-          {["M31 58C28 66 28 74 30 84", "M69 58C72 66 72 74 70 84"].map((d) => (
+          {["M39 72C37 80 36 88 35 97", "M81 72C83 80 84 88 85 97"].map((d) => (
             <g key={d}>
-              <path d={d} fill="none" stroke={INK} strokeWidth="11" strokeLinecap="round" />
-              <path d={d} fill="none" stroke={c} strokeWidth="6" strokeLinecap="round" />
+              <path d={d} fill="none" stroke={INK} strokeWidth="12" strokeLinecap="round" />
+              <path d={d} fill="none" stroke={c} strokeWidth="7" strokeLinecap="round" />
             </g>
           ))}
-          <circle cx="30" cy="85" r="3" fill="#f2b0cf" stroke={INK} strokeWidth="2" />
-          <circle cx="70" cy="85" r="3" fill="#f2b0cf" stroke={INK} strokeWidth="2" />
+          <path d="M34 80l5 2M33 88l5 2M86 80l-5 2M87 88l-5 2" fill="none" stroke={strand(c)} strokeWidth="1.6" />
+          <circle cx="35" cy="99" r="3" fill="#f2b0cf" {...LINE} strokeWidth={2} />
+          <circle cx="85" cy="99" r="3" fill="#f2b0cf" {...LINE} strokeWidth={2} />
         </>
       );
     default:
@@ -802,27 +836,54 @@ function HairBack({ look }: { look: AvatarLook }) {
   }
 }
 
-/** Things worn on the head, drawn last */
+/** Hair across the forehead, with a strand line and a soft shine like Mrs. Pennyworth's */
+function HairFront({ look }: { look: AvatarLook }) {
+  const c = look.hairColor;
+  if (look.hair === "curly")
+    return (
+      <>
+        <path d={CURLS} fill={c} {...LINE} />
+        <path d="M44 41c3-3 6-5 10-5" fill="none" stroke="#fff" strokeWidth="2.2" opacity="0.35" />
+      </>
+    );
+  if (look.hair === "short")
+    return (
+      <>
+        <path d={SHORT_CROP} fill={c} {...LINE} />
+        <path d="M66 35q-3 6-4 12" fill="none" stroke={strand(c)} strokeWidth="1.8" />
+        <path d="M42 45c3-5 8-8 13-9" fill="none" stroke="#fff" strokeWidth="2.2" opacity="0.35" />
+      </>
+    );
+  return (
+    <>
+      <path d={CURTAIN_BANGS} fill={c} {...LINE} />
+      <path d="M60 33v13" fill="none" stroke={strand(c)} strokeWidth="1.8" />
+      <path d="M41 46c3-6 8-10 14-12" fill="none" stroke="#fff" strokeWidth="2.2" opacity="0.35" />
+    </>
+  );
+}
+
+/** Things worn on the head, drawn last (kid coordinates: face centred on 50,52) */
 function Accessory({ id }: { id?: string | null }) {
   switch (id) {
     case "acc-glasses":
       return (
-        <g stroke={INK} strokeWidth="2.6" strokeLinecap="round">
-          <circle cx="42" cy="55" r="6.5" fill="#fff" fillOpacity="0.35" />
-          <circle cx="58" cy="55" r="6.5" fill="#fff" fillOpacity="0.35" />
-          <path d="M48.5 55h3M35.5 53.5l-6-2M64.5 53.5l6-2" fill="none" />
+        <g stroke={INK} strokeWidth="2.2" strokeLinecap="round">
+          <circle cx="40.8" cy="51.5" r="6" fill="#fff" fillOpacity="0.3" />
+          <circle cx="59.2" cy="51.5" r="6" fill="#fff" fillOpacity="0.3" />
+          <path d="M46.8 51.5h6.4M34.8 50.5l-5-2M65.2 50.5l5-2" fill="none" />
         </g>
       );
     case "acc-bow":
       return (
-        <g {...OUTLINE} strokeWidth={2.5}>
+        <g {...LINE} strokeWidth={2.2}>
           <path d="M66 32l-11-8v16Z M66 32l11-8v16Z" fill="#f2b0cf" />
           <circle cx="66" cy="32" r="3.5" fill="#f2b0cf" />
         </g>
       );
     case "acc-cap":
       return (
-        <g {...OUTLINE}>
+        <g {...LINE}>
           <path d="M27 46C27 28 38 21 51 21C64 21 74 28 74 44C62 40 40 40 27 46Z" fill="#b6c1f5" />
           <path d="M26 46C34 41 66 40 78 44C70 49 34 50 26 46Z" fill="#8f9de8" />
           <circle cx="51" cy="21" r="2.5" fill="#8f9de8" />
@@ -831,15 +892,15 @@ function Accessory({ id }: { id?: string | null }) {
     case "acc-headphones":
       return (
         <g>
-          <path d="M26 54C26 24 74 24 74 54" fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round" />
-          <path d="M26 54C26 24 74 24 74 54" fill="none" stroke="#aee2c2" strokeWidth="3" strokeLinecap="round" />
-          <rect x="19" y="47" width="10" height="16" rx="4" fill="#aee2c2" {...OUTLINE} strokeWidth={2.5} />
-          <rect x="71" y="47" width="10" height="16" rx="4" fill="#aee2c2" {...OUTLINE} strokeWidth={2.5} />
+          <path d="M27 54C27 24 73 24 73 54" fill="none" stroke={INK} strokeWidth="6.5" strokeLinecap="round" />
+          <path d="M27 54C27 24 73 24 73 54" fill="none" stroke="#aee2c2" strokeWidth="2.8" strokeLinecap="round" />
+          <rect x="22.5" y="47" width="10" height="16" rx="4" fill="#aee2c2" {...LINE} strokeWidth={2.2} />
+          <rect x="67.5" y="47" width="10" height="16" rx="4" fill="#aee2c2" {...LINE} strokeWidth={2.2} />
         </g>
       );
     case "acc-crown":
       return (
-        <g {...OUTLINE} strokeWidth={2.5}>
+        <g {...LINE} strokeWidth={2.2}>
           <path d="M35 32L37 15L44 23L50 11L56 23L63 15L65 32Z" fill="#f4e297" />
           <circle cx="50" cy="26" r="2.4" fill="#f2b0cf" />
           <circle cx="41" cy="27" r="1.8" fill="#b6c1f5" />
@@ -853,22 +914,45 @@ function Accessory({ id }: { id?: string | null }) {
 
 /** Head and face, centred on (50, 52) with radius 22 */
 function Head({ look, mood }: { look: AvatarLook; mood: Mood }) {
+  const cheer = mood === "cheer";
   return (
     <>
-      <HairBack look={look} />
-      <circle cx="50" cy="52" r="22" fill={look.skin} stroke={INK} strokeWidth="3.5" />
-      <path d={look.hair === "curly" ? CURLS : FRINGE} fill={look.hairColor} {...OUTLINE} />
-      <g className="room-blink">
-        <circle cx="42" cy="55" r="2.5" fill={INK} />
-        <circle cx="58" cy="55" r="2.5" fill={INK} />
+      <g transform={HEAD_FRAME}>
+        <HairBack look={look} />
+        {/* ears */}
+        <ellipse cx="36" cy="66" rx="5" ry="6.5" fill={look.skin} {...LINE} />
+        <ellipse cx="84" cy="66" rx="5" ry="6.5" fill={look.skin} {...LINE} />
+        {/* face */}
+        <circle cx="60" cy="63" r="24" fill={look.skin} {...LINE} />
+        <HairFront look={look} />
+        {/* brows */}
+        <path d={cheer ? "M45 51.5q4-3 8-1" : "M45 54q4-2.5 8-.5"} fill="none" stroke={look.hairColor} strokeWidth="2.4" strokeLinecap="round" />
+        <path d={cheer ? "M67 50.5q4-2 8 1" : "M67 53.5q4-2 8 .5"} fill="none" stroke={look.hairColor} strokeWidth="2.4" strokeLinecap="round" />
+        {/* sparkly eyes */}
+        <g className="room-blink">
+          <ellipse cx="50" cy="62" rx="3.4" ry="4.4" fill={INK} />
+          <ellipse cx="70" cy="62" rx="3.4" ry="4.4" fill={INK} />
+          <circle cx="51.2" cy="60.3" r="1.3" fill="#fff" />
+          <circle cx="71.2" cy="60.3" r="1.3" fill="#fff" />
+        </g>
+        {/* rosy cheeks */}
+        <ellipse cx="43" cy="70" rx="5" ry="3.6" fill="#f2b0cf" opacity="0.9" />
+        <ellipse cx="77" cy="70" rx="5" ry="3.6" fill="#f2b0cf" opacity="0.9" />
+        {/* tiny nose */}
+        <path d="M58.5 67q1.5 1.5 3 0" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" />
+        {/* open smile */}
+        {cheer ? (
+          <>
+            <path d="M51.5 71.5q8.5 2 17 0q-1.5 10-8.5 10t-8.5-10Z" fill="#7a3236" {...LINE} strokeWidth={2} />
+            <path d="M55.5 78.2q4.5-3 9 0q-2 2.6-4.5 2.6t-4.5-2.6Z" fill="#f2b0cf" />
+          </>
+        ) : (
+          <>
+            <path d="M53 72.5q7 1.4 14 0q-1 7.5-7 7.5t-7-7.5Z" fill="#7a3236" {...LINE} strokeWidth={2} />
+            <path d="M56 77.6q4-2.6 8 0q-1.8 2.2-4 2.2t-4-2.2Z" fill="#f2b0cf" />
+          </>
+        )}
       </g>
-      <ellipse cx="36" cy="62" rx="4" ry="2.6" fill="#f2b0cf" opacity="0.8" />
-      <ellipse cx="64" cy="62" rx="4" ry="2.6" fill="#f2b0cf" opacity="0.8" />
-      {mood === "cheer" ? (
-        <path d="M43 62q7 8 14 0Z" fill="#7a3236" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
-      ) : (
-        <path d="M44 63q6 5 12 0" fill="none" stroke={INK} strokeWidth="2.5" strokeLinecap="round" />
-      )}
       <Accessory id={look.accessory} />
     </>
   );
@@ -877,7 +961,7 @@ function Head({ look, mood }: { look: AvatarLook; mood: Mood }) {
 /** Just the head, for picking hair and accessories */
 export function AvatarHead({ look, className = "" }: { look: AvatarLook; className?: string }) {
   return (
-    <svg viewBox="14 6 72 84" className={className} aria-hidden>
+    <svg viewBox="10 4 80 92" className={className} aria-hidden>
       <Head look={look} mood="idle" />
     </svg>
   );
@@ -885,7 +969,7 @@ export function AvatarHead({ look, className = "" }: { look: AvatarLook; classNa
 
 const arm = (d: string, skin: string) => (
   <>
-    <path d={d} fill="none" stroke={INK} strokeWidth="9" strokeLinecap="round" />
+    <path d={d} fill="none" stroke={INK} strokeWidth="8.5" strokeLinecap="round" />
     <path d={d} fill="none" stroke={skin} strokeWidth="4.5" strokeLinecap="round" />
   </>
 );
@@ -896,18 +980,21 @@ function StandingFigure({ look, mood }: { look: AvatarLook; mood: Mood }) {
   return (
     <g className={mood === "cheer" ? "room-cheer" : undefined}>
       <ellipse cx="0" cy="-1" rx="17" ry="6" fill={INK} opacity="0.2" />
-      <rect x="-11" y="-31" width="9" height="28" rx="4" fill="#4a4c6a" stroke={INK} strokeWidth="3" />
-      <rect x="2" y="-31" width="9" height="28" rx="4" fill="#4a4c6a" stroke={INK} strokeWidth="3" />
+      <rect x="-11" y="-31" width="9" height="28" rx="4" fill="#4a4c6a" stroke={INK} strokeWidth="2.6" />
+      <rect x="2" y="-31" width="9" height="28" rx="4" fill="#4a4c6a" stroke={INK} strokeWidth="2.6" />
       <ellipse cx="-7.5" cy="-3" rx="7" ry="4" fill={INK} />
       <ellipse cx="7.5" cy="-3" rx="7" ry="4" fill={INK} />
-      <path d="M-16 -27c-2-20 4-36 16-36s18 16 16 36Z" fill={shirt} stroke={INK} strokeWidth="3.5" strokeLinejoin="round" />
+      {/* neck, then a tee with a collar, like Mrs. Pennyworth's */}
+      <path d="M-3.5 -70v9h7v-9" fill={skin} stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+      <path d="M-16 -27c-2-20 4-36 16-36s18 16 16 36Z" fill={shirt} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M-4.5 -61.8q4.5 4 9 0" fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
       {arm("M-12 -55c-6 8-8 17-6 25", skin)}
       {mood === "idle" ? (
         arm("M12 -55c6 8 8 17 6 25", skin)
       ) : (
         <g className="room-wave">
           {arm("M12 -56c8-4 12-12 12-22", skin)}
-          <circle cx="24" cy="-80" r="5.5" fill={skin} stroke={INK} strokeWidth="3" />
+          <circle cx="24" cy="-80" r="5.5" fill={skin} stroke={INK} strokeWidth="2.6" />
         </g>
       )}
       <g transform="translate(0 -84) scale(0.8) translate(-50 -52)">
@@ -931,15 +1018,17 @@ function SeatedFigure({ look, mood }: { look: AvatarLook; mood: Mood }) {
   const { skin, shirt } = look;
   return (
     <g className={mood === "cheer" ? "room-cheer" : undefined} transform="translate(-50 -136)">
-      <path d="M18 128c0-12 14-16 32-16s32 4 32 16c0 6-6 8-14 8H32c-8 0-14-2-14-8Z" fill="#4a4c6a" stroke={INK} strokeWidth="3.5" strokeLinejoin="round" />
-      <path d="M29 121c-2-22 5-40 21-40s23 18 21 40Z" fill={shirt} stroke={INK} strokeWidth="3.5" strokeLinejoin="round" />
+      <path d="M18 128c0-12 14-16 32-16s32 4 32 16c0 6-6 8-14 8H32c-8 0-14-2-14-8Z" fill="#4a4c6a" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M45.5 69v13h9v-13" fill={skin} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+      <path d="M29 121c-2-22 5-40 21-40s23 18 21 40Z" fill={shirt} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M44.5 83q5.5 4.5 11 0" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" />
       {arm("M33 92c-9 6-11 17-6 25", skin)}
       {mood === "idle" ? (
         arm("M67 92c9 6 11 17 6 25", skin)
       ) : (
         <g className="room-wave">
           {arm("M66 93c9-4 14-14 14-25", skin)}
-          <circle cx="80" cy="64" r="6" fill={skin} stroke={INK} strokeWidth="3" />
+          <circle cx="80" cy="64" r="6" fill={skin} stroke={INK} strokeWidth="2.6" />
         </g>
       )}
       <Head look={look} mood={mood} />

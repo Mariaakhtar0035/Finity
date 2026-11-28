@@ -8,19 +8,20 @@ Starting September 2026, students will be required to meet a new financial liter
 
 Through a classroom economy, students experience real-world money concepts like supply and demand, saving toward goals, and compound growth before the stakes are real. Instead of memorizing terms, they build habits and confidence through hands-on decisions.
 
-Finity turns financial literacy from a one-time lesson into a daily experience, helping students build valuable financial skills that reduce future stress and support smarter money decisions for life.
+Finity is recommended for grades 3 to 6. It turns financial literacy from a one-time lesson into a daily experience, helping students build valuable financial skills that reduce future stress and support smarter money decisions for life.
 
 ![Finity landing page](docs/screenshots/landing.png)
 
 ## Key Features
 
 - **Mission marketplace** with supply-and-demand pricing: the more classmates want a mission, the less it pays
-- **Three-token system:** Spend, Save and Grow, with 2% weekly compound interest on Grow
+- **Three-token system:** Spend, Save and Grow, with 2% weekly compound interest on Grow (new Grow tokens stay put for 4 weeks)
 - **Real weekly economy:** teachers start each new week, interest is paid out, and every student's money history and activity feed update
 - **Save toward a real reward:** students pick a reward, watch a jar fill up, see how many weeks are left at their pace, then buy it with their savings
-- Growth projections and a "what if I grew everything?" chart
+- Growth projections and a "what if I put it all in Grow?" chart
 - **Reward shop** with classroom perks
-- **My room:** students decorate their own doodle room with Spend tokens; bigger items (like a pet) take saving, and can be set as a savings goal
+- **My room:** a 2.5D room students decorate with Spend tokens. Drag furniture anywhere, pick wallpaper and floors, save up for a bigger room, and visit classmates' rooms to leave a like
+- **Make your character:** students choose their skin, hair and shirt, and can buy accessories (glasses, a cap, a crown and more) with Spend tokens
 - **Teacher dashboard** to create missions and rewards, assign and approve work, adjust balances and reset PINs
 - **Class insights:** class balances over time, the class's split vs. the 50/20/30 guideline, and each student's saving habits
 - **Class-code sign-in:** students enter a code, find their name and use a PIN, with no student emails needed
@@ -35,6 +36,8 @@ Finity turns financial literacy from a one-time lesson into a daily experience, 
 | ![Reward shop](docs/screenshots/reward-shop.png) | ![Teacher dashboard](docs/screenshots/teacher-dashboard.png) |
 | **Saving toward a reward** | **Class insights** |
 | ![Savings goal](docs/screenshots/savings-goal.png) | ![Class insights](docs/screenshots/class-insights.png) |
+| **My room** | **Make your character** |
+| ![My room](docs/screenshots/my-room.png) | ![Make your character](docs/screenshots/my-look.png) |
 | **Mrs. Pennyworth** | **Joining a class (mobile)** |
 | ![Mrs. Pennyworth chat](docs/screenshots/mrs-pennyworth.png) | <img src="docs/screenshots/mobile-join.png" alt="Joining a class on mobile" width="280"> |
 

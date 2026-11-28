@@ -94,13 +94,13 @@ export default function SaveTokensPage() {
 
       {/* Goal */}
       <Card className="overflow-hidden">
-        <div className="grid md:grid-cols-[240px_1fr]">
+        <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[240px_minmax(0,1fr)]">
           <div className="flex items-end justify-center bg-periwinkle-soft pt-8 pb-4 md:py-8">
             <ProgressJar progress={progress} className="w-36 h-auto" />
           </div>
 
           <div className="p-6 md:p-8 flex flex-col">
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
               <div className="min-w-0">
                 <p className="text-sm text-muted">Saving for</p>
                 {goal.kind === "reward" ? (

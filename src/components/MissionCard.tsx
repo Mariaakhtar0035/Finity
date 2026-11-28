@@ -124,7 +124,7 @@ export function MissionCard({
                   e.stopPropagation();
                   onExplainPriceDrop(mission);
                 }}
-                className="underline underline-offset-4 decoration-ink/30 hover:decoration-ink"
+                className="relative underline underline-offset-4 decoration-ink/30 hover:decoration-ink after:content-[''] after:absolute after:-inset-x-2 after:-inset-y-3"
               >
                 Why less?
               </button>

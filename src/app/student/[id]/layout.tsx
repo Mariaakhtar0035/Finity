@@ -254,7 +254,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
 
       {/* ===== Content ===== */}
       <main className="lg:pl-64">
-        <div className="max-w-5xl mx-auto px-4 sm:px-8 py-8 md:py-12">{children}</div>
+        <div className="max-w-5xl mx-auto px-4 sm:px-8 pt-8 pb-28 md:py-12">{children}</div>
       </main>
 
       {/* Floating coach button */}

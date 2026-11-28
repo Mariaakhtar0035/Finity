@@ -470,7 +470,7 @@ export function RoomExperience({ studentId, visitId }: { studentId: string; visi
 
       {/* Bottom bar */}
       <div
-        className={`absolute bottom-0 inset-x-0 z-10 flex flex-col items-center gap-3 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 transition-all duration-500 ${
+        className={`absolute bottom-0 inset-x-0 z-10 flex flex-col items-center gap-3 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 transition-all duration-500 max-sm:[&_button]:h-12 max-sm:[&_button]:px-5 ${
           bottomVisible ? "opacity-100 translate-y-0 delay-300" : "opacity-0 translate-y-4 pointer-events-none"
         }`}
       >
