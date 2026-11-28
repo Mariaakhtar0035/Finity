@@ -85,8 +85,8 @@ export default function HomePage() {
           <div aria-hidden className="pointer-events-none">
             <StarDoodle className="absolute top-0 left-[24%] w-9 md:w-14 bob" style={{ animationDelay: "1.2s", ["--r" as string]: "12deg" }} />
             <StarDoodle fill="#f4e297" className="absolute top-6 right-[22%] w-8 md:w-12 bob" style={{ animationDelay: "2s", ["--r" as string]: "-10deg" }} />
-            <PiggyDoodle className="absolute bottom-2 -left-6 sm:left-[2%] w-[130px] sm:w-[180px] md:w-[240px] bob" style={{ ["--r" as string]: "-4deg" }} />
-            <SproutDoodle className="absolute bottom-2 -right-4 sm:right-[3%] w-[100px] sm:w-[130px] md:w-[160px] bob" style={{ animationDelay: "1.6s", ["--r" as string]: "3deg" }} />
+            <PiggyDoodle className="absolute bottom-2 left-1 sm:left-[2%] w-[104px] sm:w-[180px] md:w-[240px] bob" style={{ ["--r" as string]: "-4deg" }} />
+            <SproutDoodle className="absolute bottom-2 right-1 sm:right-[3%] w-[78px] sm:w-[130px] md:w-[160px] bob" style={{ animationDelay: "1.6s", ["--r" as string]: "3deg" }} />
             <PencilDoodle className="absolute bottom-0 left-[17%] w-[170px] hidden lg:block z-20 -rotate-6" />
           </div>
 
@@ -168,8 +168,10 @@ export default function HomePage() {
             <p className="text-lg text-muted mt-4">Recommended for grades 3 to 6. Students join with a class code, and teachers set everything up.</p>
             <p className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 mt-6 px-4 py-2 rounded-full bg-butter-soft border border-[#efe3ae] text-sm text-ink-soft">
               <span className="font-medium text-ink">Try the demo</span>
-              <span>· Class code <span className="font-medium text-ink tracking-wider">{formatClassCode()}</span></span>
-              <span>· PIN <span className="font-medium text-ink tracking-wider">1234</span></span>
+              <span className="whitespace-nowrap">
+                <span className="max-sm:hidden">· </span>Class code <span className="font-medium text-ink tracking-wider">{formatClassCode()}</span>
+              </span>
+              <span className="whitespace-nowrap">· PIN <span className="font-medium text-ink tracking-wider">1234</span></span>
             </p>
           </div>
           <div className="grid md:grid-cols-2 gap-4 max-w-4xl mx-auto">
@@ -223,18 +225,18 @@ export default function HomePage() {
 
             <nav aria-label="Explore">
               <p className="text-sm text-muted mb-4">Explore</p>
-              <ul className="space-y-3 text-[15px]">
-                <li><a href="#how-it-works" className="hover:underline underline-offset-4">How it works</a></li>
-                <li><a href="#features" className="hover:underline underline-offset-4">Features</a></li>
-                <li><a href="#pennyworth" className="hover:underline underline-offset-4">Mrs. Pennyworth</a></li>
+              <ul className="space-y-1 text-[15px]">
+                <li><a href="#how-it-works" className="inline-block py-1.5 hover:underline underline-offset-4">How it works</a></li>
+                <li><a href="#features" className="inline-block py-1.5 hover:underline underline-offset-4">Features</a></li>
+                <li><a href="#pennyworth" className="inline-block py-1.5 hover:underline underline-offset-4">Mrs. Pennyworth</a></li>
               </ul>
             </nav>
 
             <nav aria-label="Get started">
               <p className="text-sm text-muted mb-4">Get started</p>
-              <ul className="space-y-3 text-[15px]">
-                <li><Link href="/join" className="hover:underline underline-offset-4">Join your class</Link></li>
-                <li><Link href="/teacher/login" className="hover:underline underline-offset-4">Teacher login</Link></li>
+              <ul className="space-y-1 text-[15px]">
+                <li><Link href="/join" className="inline-block py-1.5 hover:underline underline-offset-4">Join your class</Link></li>
+                <li><Link href="/teacher/login" className="inline-block py-1.5 hover:underline underline-offset-4">Teacher login</Link></li>
               </ul>
             </nav>
 

@@ -162,11 +162,11 @@ export default function StudentHome() {
       type: "save",
       href: `/student/${studentId}/save`,
       status: goalName ? (
-        <span className="flex items-center gap-2">
+        <span className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2">
           <span className="w-16 h-1.5 rounded-full bg-periwinkle-soft overflow-hidden shrink-0">
             <span className="block h-full rounded-full bg-periwinkle-deep" style={{ width: `${goalProgress * 100}%` }} />
           </span>
-          <span className="truncate">
+          <span>
             {Math.min(student.saveTokens, goal.target)} of {goal.target} for the {goalName}
           </span>
         </span>
@@ -221,7 +221,7 @@ export default function StudentHome() {
         </div>
       </header>
 
-      <div className="grid lg:grid-cols-[1.2fr_1fr] gap-6 items-start">
+      <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-6 items-start">
         {/* Next up: first on phones, top right on wider screens */}
         <div className="lg:col-start-2 lg:row-start-1">{nextCard}</div>
 
@@ -250,7 +250,7 @@ export default function StudentHome() {
                     <Coin type={r.type} size={44} />
                     <div className="flex-1 min-w-0">
                       <p className="font-medium text-lg leading-tight">{TOKEN_META[r.type].label}</p>
-                      <div className="text-sm text-muted mt-0.5 truncate">{r.status}</div>
+                      <div className="text-sm text-muted mt-0.5 leading-snug">{r.status}</div>
                     </div>
                     <span className="font-display text-3xl num">{amount}</span>
                     <ChevronRight className="w-5 h-5 text-faint group-hover:text-ink transition-colors" />

@@ -221,7 +221,7 @@ export default function TeacherDashboard() {
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-10 md:py-14">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-28 md:py-14">
         <PageHeader
           eyebrow={CLASSROOM.name}
           title="Your classroom economy"
@@ -272,7 +272,7 @@ export default function TeacherDashboard() {
               </Button>
             </Card>
 
-            <div className="overflow-x-auto mb-6 -mx-4 px-4 [scrollbar-width:none]">
+            <div className="overflow-x-auto mb-6 -mx-4 px-4 [scrollbar-width:none] max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-32px),transparent)]">
               <Segmented
                 ariaLabel="Dashboard sections"
                 value={activeTab}

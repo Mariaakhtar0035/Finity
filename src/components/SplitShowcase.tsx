@@ -86,7 +86,7 @@ function SplitBar({ cuts, onChange }: { cuts: [number, number]; onChange: (c: [n
             aria-valuetext={`Spend ${a}, Save ${b - a}, Grow ${TOTAL - b}`}
             onPointerDown={drag(h)}
             onKeyDown={keys(h)}
-            className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-surface border border-line shadow-[0_1px_2px_rgba(20,20,20,0.08),0_4px_12px_-2px_rgba(20,20,20,0.18)] cursor-ew-resize hover:scale-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-periwinkle/50 transition-[left,transform] duration-150 ease-out"
+            className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-surface after:content-[''] after:absolute after:-inset-2.5 border border-line shadow-[0_1px_2px_rgba(20,20,20,0.08),0_4px_12px_-2px_rgba(20,20,20,0.18)] cursor-ew-resize hover:scale-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-periwinkle/50 transition-[left,transform] duration-150 ease-out"
             style={{ left: `${cuts[h]}%` }}
           />
         ))}

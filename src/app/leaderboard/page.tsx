@@ -25,7 +25,7 @@ export default function LeaderboardPage() {
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-10 md:py-14">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-28 md:py-14">
         <PageHeader
           eyebrow="Classroom market"
           title="Supply & demand, live"
